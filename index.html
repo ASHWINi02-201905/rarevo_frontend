@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf7ef">
+  <meta name="description"
+    content="RAREVO – handbags, dresses and tops designed in India. Luxury vibes, everyday prices.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>RAREVO – Luxury vibes. Everyday prices.</title>
+  <link rel="icon" type="image/png" href="./assets/images/image.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+  <div id="intro" style="position:fixed;inset:0;z-index:99999;background:#000;transition:opacity .9s ease"><video
+      id="iv" src="assets/video/video-01.mp4" muted playsinline autoplay preload="metadata"
+      style="width:100%;height:100%;object-fit:cover"></video><button id="isk"
+      style="position:absolute;right:22px;bottom:22px;padding:9px 18px;border:1px solid #fff9;border-radius:20px;background:#0005;color:#fff;font:600 12px/1 sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px)">Skip</button>
+  </div>
+  <script src="js/intro.js"></script>
+  <div class="bar">Free shipping across India on orders above ₹1,999 · Use code RAREVO10 for 10% off</div>
+  <header>
+    <div class="wrap hd"><a class="logo" href="#home">RAREVO</a>
+      <nav class="nav" id="nav"></nav>
+      <label class="sb"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg></span><input id="q" placeholder="Search bags, dresses…" aria-label="Search products"></label>
+      <div class="ic"><button class="ib sbt" id="sbt" aria-label="Search"
+          onclick="var h=document.querySelector('header');h.classList.toggle('sbo');if(h.classList.contains('sbo'))setTimeout(function(){document.getElementById('q').focus()},60);if(window.setHH)setHH()"><svg
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg></button><a class="ib" href="#wishlist" aria-label="Wishlist">♡<b id="wc">0</b></a><a class="ib"
+          href="#cart" aria-label="Cart" onclick="openCart(event)">🛍<b id="cc">0</b></a><a class="ib" href="#account"
+          id="ua" aria-label="Account">👤</a></div>
+    </div>
+    <div class="mb" id="mnav"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="ft">
+    <div class="wrap ftg">
+      <div><a class="logo" href="#home" style="color:#fff">RAREVO</a>
+        <p style="margin-top:12px;max-width:300px">Luxury vibes, everyday prices. Handbags and dresses designed in India
+          for women who dress for themselves.</p>
+        <div class="so"><a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a
+            href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">FB</a><a
+            href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">YT</a><a
+            href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest">Pin</a></div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul id="fshop">
+          <li><a href="#shop" onclick="S.cat='All';render()">All products</a></li>
+          <li><a href="#shop" onclick="S.cat='New Arrivals';render()">New arrivals</a></li>
+          <li><a href="#shop" onclick="S.cat='Handbags';render()">Handbags</a></li>
+          <li><a href="#shop" onclick="S.cat='Dresses';render()">Dresses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#account">My account</a></li>
+          <li><a href="#wishlist">Wishlist</a></li>
+          <li><a href="/admin/">Admin</a></li>
+          <li><a href="#cart">Cart</a></li>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#team">Meet the team</a></li>
+          <li><a href="#blog">Journal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@rarevo.in">hello@rarevo.in</a></li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li>Mon–Sat, 10am–7pm IST</li>
+          <li>Hyderabad, Telangana, India</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fb">© 2026 RAREVO. All rights reserved.</div>
+  </footer>
+  <div class="cdv" id="cdv" aria-hidden="true">
+    <div class="cdo" onclick="closeCart()"></div>
+    <aside class="cdp" role="dialog" aria-modal="true" aria-label="Cart" id="cdp"></aside>
+  </div>
+  <div class="toast" id="t" role="status"></div>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+</body>
+
+</html>

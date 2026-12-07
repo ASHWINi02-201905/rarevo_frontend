@@ -1,0 +1,9 @@
+{
+  "name": "rarevo-store",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RAREVO storefront (static site, no build step)",
+  "scripts": { "dev": "node serve.js . 3000" },
+  "engines": { "node": ">=18" }
+}
