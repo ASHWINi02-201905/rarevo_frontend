@@ -521,11 +521,11 @@ call:async function(path,opt){opt=opt||{};var b=opt.body||{};
  if(path=='/auth/register'||path=='/auth/login'){var u={id:1,name:b.name||(b.email||'').split('@')[0]||'Guest',email:b.email};RV.setToken('demo');try{localStorage.setItem('rv_demo_user',JSON.stringify(u))}catch(e){}return{token:'demo',user:u}}
  if(path=='/auth/me'){try{var x=JSON.parse(localStorage.getItem('rv_demo_user'));if(x)return{user:x}}catch(e){}var er=new Error('x');er.status=401;throw er}
  if(path=='/orders/mine')return{orders:[]};
- if(path=='/orders'){var tot=0;(b.items||[]).forEach(function(it){var p=window.RV_PRODUCTS.find(function(q){return q.sid==it.productId});if(p)tot+=p.p*it.qty});var off=Math.round(tot*(b.promo?0.1:0));return{order:{id:'RV'+Date.now().toString().slice(-6),total:tot-off+(tot-off>=1999?0:99),status:'Placed (demo)',items:b.items,shipping:b.shipping,payment:b.payment}}}
+ if(path=='/orders'){if(b.payment!='Cash on delivery'&&!confirm('TEST PAYMENT ('+b.payment+')\nNo money is taken.\nOK = success, Cancel = failure'))throw new Error('Test payment failed. Your cart is saved.');var tot=0;(b.items||[]).forEach(function(it){var p=window.RV_PRODUCTS.find(function(q){return q.sid==it.productId});if(p)tot+=p.p*it.qty});var off=Math.round(tot*(b.promo?0.1:0));return{order:{id:'RV'+Date.now().toString().slice(-6),total:tot-off+(tot-off>=1999?0:99),status:'Placed (demo)',items:b.items,shipping:b.shipping,payment:b.payment}}}
  if(path=='/auth/forgot')return{message:'This is a demo store, so no email is sent.'};
  var e2=new Error('Not available in this demo');throw e2}};
-window.RV_CATS=['Handbags','Dresses','Tops'];window.RV_PAY=['Cash on delivery'];
-window.RV_PRODUCTS=[];
+window.RV_CATS=['Handbags','Dresses','Tops'];window.RV_PAY=['UPI','Credit/Debit Card','Net Banking','Wallets','Cash on delivery'];
+window.RV_PRODUCTS=[{sid:'test1',h:'test-bag',t:'Test Bag (sample, not for sale)',c:'Handbags',p:1218,m:1555,a:1,i:['assets/images/img-107.jpg'],r:1,d:'Sample product for testing checkout.',n:1,bs:1,st:5}];
 })();
 </script>
 <script>/* ---- RAREVO helpers (catalogue images, escaping, header height) ---- */
