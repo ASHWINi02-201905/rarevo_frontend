@@ -442,6 +442,20 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
 .rx{max-width:560px;padding-top:30px;padding-bottom:50px;text-align:center}.rx form{display:grid;gap:12px;margin-top:20px}.rx input,.rx select,.rx textarea{width:100%;box-sizing:border-box;padding:16px;border:1px solid #ccc;border-radius:8px;font:inherit;background:#fff;color:#222}
 </style>
   
+<style id="rv-proof-css">
+.pfc{display:grid;gap:8px}.pfc[hidden]{display:none}
+.pfn{background:var(--bl);border:1px solid var(--ln);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--ink);white-space:pre-line}
+.pfz{display:flex;align-items:center;gap:14px;padding:16px;border:1.5px dashed var(--ac);border-radius:12px;background:var(--sf);cursor:pointer;transition:background .15s,border-color .15s}
+.pfz:hover,.pfz.drag{background:var(--bl)}.pfz:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pfz.has{border-style:solid;border-color:var(--ln);cursor:default}.pfz.busy{opacity:.6;pointer-events:none}
+.pfi0{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+.pfp{flex:none;width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--ln);background:#fff}
+.pfm{display:grid;gap:3px;min-width:0}.pfm b{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.pfm span{font-size:12.5px;color:var(--mut)}
+.pfa{display:flex;gap:16px;margin-top:2px}.pfa [role=button]{color:var(--ac)!important;text-decoration:underline;cursor:pointer;font-weight:500}
+.pfe{color:#c0392b;font-size:13px;min-height:0}.pfh{color:var(--mut);font-size:12.5px}
+#plb:disabled{opacity:.45!important;cursor:not-allowed;pointer-events:auto}
+</style>
 </head>
 
 <body>
@@ -752,9 +766,9 @@ return `<div class="wrap" style="padding:30px 20px 50px"><div class="sh"><h2>You
 <div class="box"><h3 style="margin-bottom:12px">Order summary</h3><div class="l"><span>Subtotal</span><span>${R(t)}</span></div>${d?`<div class="l"><span>Discount (${S.promo}%)</span><span>−${R(d)}</span></div>`:''}<div class="l"><span>Shipping</span><span>${sh?R(sh):'Free'}</span></div><div class="l"><b>Total</b><b>${R(t-d+sh)}</b></div>
 <div style="display:flex;gap:8px;margin:12px 0"><input class="fi" id="pc" placeholder="Promo code"><button class="btn o" onclick="promo()">Apply</button></div><button class="btn ac" style="width:100%" onclick="go(S.me?'checkout':'login')">${S.me?'Checkout':'Sign in to checkout'}</button></div></div>`:'<div class="empty">Your cart is empty.<br><br><button class="btn" onclick="go(\'shop\')">Start shopping</button></div>'}</div>`},
 checkout(){if(!S.cart.length)return pages.cart();const da=checkAddr();const t=tot(),d=Math.round(t*S.promo/100),sh=t>1999?0:99;
-return `<div class="wrap" style="padding:30px 20px 50px"><div class="sh"><h2>Checkout</h2></div><div class="two"><form class="f box" onsubmit="place(event)">${S.me&&S.addr.length>1?`<div><label>Saved addresses</label><select class="fi" onchange="useAddr(this.value)"><option value="">Choose a saved address</option>${S.addr.map(a=>`<option value="${ea(a.id)}">${ea(a.kind)} · ${ea(a.line)}, ${ea(a.city)}</option>`).join('')}</select></div>`:''}<div class="g2"><div><label>Full name</label><input class="fi" name="n" required value="${ea(da?da.name:(S.me?S.me.name:''))}"></div><div><label>Phone</label><input class="fi" name="ph" required pattern="[6-9][0-9]{9}" title="10-digit Indian mobile number" value="${ea(da?da.phone:(S.me&&S.me.phone)||'')}"></div></div><div><label>Address</label><input class="fi" name="a" required value="${ea(da?da.line:'')}"></div><div class="g2"><div><label>City</label><input class="fi" name="c" required value="${ea(da?da.city:'')}"></div><div><label>PIN code</label><input class="fi" name="z" required pattern="[0-9]{6}" title="6-digit PIN code" value="${ea(da?da.pin:'')}"></div></div><div><label>Payment</label><select class="fi" name="m" style="width:100%">${(window.RV_PAY||['Cash on delivery']).map(m=>`<option>${m}</option>`).join('')}</select></div><button class="btn ac">Place order · ${R(t-d+sh)}</button></form>
+return `<div class="wrap" style="padding:30px 20px 50px"><div class="sh"><h2>Checkout</h2></div><div class="two"><form class="f box" onsubmit="place(event)">${S.me&&S.addr.length>1?`<div><label>Saved addresses</label><select class="fi" onchange="useAddr(this.value)"><option value="">Choose a saved address</option>${S.addr.map(a=>`<option value="${ea(a.id)}">${ea(a.kind)} · ${ea(a.line)}, ${ea(a.city)}</option>`).join('')}</select></div>`:''}<div class="g2"><div><label>Full name</label><input class="fi" name="n" required value="${ea(da?da.name:(S.me?S.me.name:''))}"></div><div><label>Phone</label><input class="fi" name="ph" required pattern="[6-9][0-9]{9}" title="10-digit Indian mobile number" value="${ea(da?da.phone:(S.me&&S.me.phone)||'')}"></div></div><div><label>Address</label><input class="fi" name="a" required value="${ea(da?da.line:'')}"></div><div class="g2"><div><label>City</label><input class="fi" name="c" required value="${ea(da?da.city:'')}"></div><div><label>PIN code</label><input class="fi" name="z" required pattern="[0-9]{6}" title="6-digit PIN code" value="${ea(da?da.pin:'')}"></div></div><div><label>Payment</label><select class="fi" name="m" style="width:100%" onchange="payPick(this)">${(window.RV_PAY||['Cash on delivery']).map(m=>`<option>${m}</option>`).join('')}</select></div>${proofCard()}<button class="btn ac" id="plb" type="submit">Place order · ${R(t-d+sh)}</button></form>
 <div class="box"><h3 style="margin-bottom:10px">${S.cart.length} item(s)</h3>${S.cart.map(x=>`<div class="l"><span>${P[x.i-1].n} × ${x.q}</span><span>${R(P[x.i-1].p*x.q)}</span></div>`).join('')}</div></div></div>`},
-done(){const o=S.lastOrder;return `<div class="wrap ok"><div class="ck">✓</div><h2>Order placed</h2><p style="margin:10px 0 24px;color:var(--mut)">Thank you${o?', '+ea(o.customerName):''}. Your order ${o?o.id:''} is confirmed${o&&o.paymentStatus=='paid'?' and paid':o&&o.paymentStatus=='cod'?'. Pay cash on delivery':''}. It arrives in 3–6 days.</p>${o?`<button class="btn" onclick="${S.me?`acGo('order','${ea(o.id)}')`:`openTrack('${ea(o.id)}','${ea(o.shipping&&o.shipping.phone)}')`}" style="margin-right:10px">Track order</button>`:''}<button class="btn" onclick="go('shop')">Continue shopping</button></div>`},
+done(){const o=S.lastOrder;return `<div class="wrap ok"><div class="ck">✓</div><h2>Order placed</h2><p style="margin:10px 0 24px;color:var(--mut)">Thank you${o?', '+ea(o.customerName):''}. Your order ${o?o.id:''} is confirmed${o&&o.paymentStatus=='paid'?' and paid':o&&o.paymentStatus=='cod'?'. Pay cash on delivery':o&&o.payment==PROOFM?'. We will verify your payment proof and confirm shortly':''}. It arrives in 3–6 days.</p>${o?`<button class="btn" onclick="${S.me?`acGo('order','${ea(o.id)}')`:`openTrack('${ea(o.id)}','${ea(o.shipping&&o.shipping.phone)}')`}" style="margin-right:10px">Track order</button>`:''}<button class="btn" onclick="go('shop')">Continue shopping</button></div>`},
 login(){const u=S.tab=='up';return `<div class="wrap"><div class="au box"><div class="tabs"><button class="${u?'':'on'}" onclick="S.tab='in';S.err='';render()">Sign in</button><button class="${u?'on':''}" onclick="S.tab='up';S.err='';render()">Create account</button></div><form class="f" onsubmit="auth(event)">${u?'<div><label>Name</label><input class="fi" name="n" required></div>':''}<div><label>Email</label><input class="fi" type="email" name="e" required></div><div><label>Password</label><input class="fi" type="password" name="p" required minlength="6"></div><div class="err" role="alert">${S.err}</div><button class="btn ac">${u?'Create account':'Sign in'}</button>${u?'':'<a href="#forgot" style="text-align:center;font-size:14px;text-decoration:underline;color:var(--mut)">Forgot password?</a>'}</form><a href="#track" style="display:block;text-align:center;margin-top:14px;font-size:14px;text-decoration:underline;color:var(--mut)">Track an order without signing in</a></div></div>`},
 forgot(){return `<div class="wrap"><div class="au box"><h3 style="margin-bottom:6px">Forgot your password?</h3><p style="color:var(--mut);font-size:14px;margin-bottom:14px">Enter the email you signed up with and we’ll send you a link to choose a new password.</p><form class="f" onsubmit="forgotPw(event)"><div><label>Email</label><input class="fi" type="email" name="e" required></div><div class="err" role="alert" id="fe"></div><button class="btn ac">Send reset link</button><a href="#login" style="text-align:center;font-size:14px;text-decoration:underline;color:var(--mut)">Back to sign in</a></form></div></div>`},
 reset(){return `<div class="wrap"><div class="au box"><h3 style="margin-bottom:6px">Choose a new password</h3><form class="f" onsubmit="resetPw(event)"><div><label>New password</label><input class="fi" type="password" name="p" required minlength="6" autocomplete="new-password"></div><div><label>Repeat new password</label><input class="fi" type="password" name="p2" required minlength="6" autocomplete="new-password"></div><div class="err" role="alert" id="fe"></div><button class="btn ac">Save new password</button></form></div></div>`},
@@ -769,11 +783,48 @@ async function auth(e){e.preventDefault();const f=new FormData(e.target),em=Stri
 try{const r=await RV.call(up?'/auth/register':'/auth/login',{method:'POST',body:up?{name:f.get('n'),email:em,password:pw}:{email:em,password:pw}});
 RV.setToken(r.token);S.me=r.user;window.RVTrack&&RVTrack.identify({name:S.me.name,email:S.me.email});S.orders=[];S.ordersLoaded=false;S.addr=[];S.addrLoaded=false;S.acc='overview';S.err='';toast('Welcome, '+S.me.name);badge();go(S.cart.length?'checkout':'account')}
 catch(er){S.err=er.message;render()}}
-async function place(e){e.preventDefault();const f=new FormData(e.target),btn=e.target.querySelector('button'),tx=btn.textContent;btn.disabled=true;btn.textContent=f.get('m')=='Cash on delivery'?'Placing order…':'Opening payment…';
-try{const r=await RV.call('/orders',{method:'POST',body:{items:S.cart.map(x=>({productId:P[x.i-1].sid,qty:x.q,size:x.sz})),promo:S.promoCode||'',payment:f.get('m'),shipping:{name:f.get('n'),phone:f.get('ph'),address:f.get('a'),city:f.get('c'),pin:f.get('z')}}});
+/* ===== Payment proof: upload a screenshot / receipt; "Place order" stays disabled until one is added ===== */
+window.PROOFM='Bank transfer / UPI (upload proof)';
+window.PROOF=window.PROOF||{data:'',name:'',size:0};
+const kb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+function proofInner(){
+  if(PROOF.data)return `<img class="pfp" src="${PROOF.data}" alt="Payment proof preview"><div class="pfm"><b>${ea(PROOF.name||'Payment proof')}</b><span>${kb(PROOF.size)} · ready to submit</span><span class="pfa"><span role="button" tabindex="0" onclick="event.stopPropagation();$('#pff').click()">Replace</span><span role="button" tabindex="0" onclick="event.stopPropagation();proofClear()">Remove</span></span></div>`;
+  return `<div class="pfi0">⬆</div><div class="pfm"><b>Tap to upload, or drop an image here</b><span>Screenshot or photo of your payment receipt · JPG, PNG or WebP</span></div>`}
+function proofCard(){
+  return `<div class="pfc" id="pfc" hidden><label>Payment proof</label>${window.RV_PAY_INFO?`<div class="pfn">${ea(window.RV_PAY_INFO)}</div>`:''}<input type="file" id="pff" accept="image/*" hidden onchange="proofPick(this.files[0]);this.value=''"><div class="pfz${PROOF.data?' has':''}" id="pfz" role="button" tabindex="0" aria-label="Upload payment proof" onclick="$('#pff').click()" onkeydown="if(event.key=='Enter'||event.key==' '){event.preventDefault();$('#pff').click()}" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="event.preventDefault();this.classList.remove('drag');proofPick(event.dataTransfer.files[0])">${proofInner()}</div><div class="pfe" id="pfe" role="alert"></div><small class="pfh" id="pfh">Upload your payment proof to enable “Place order”.</small></div>`}
+function syncPlace(form){
+  const f=form||document.querySelector('form.f'),sel=f&&f.elements&&f.elements.m,btn=$('#plb'),card=$('#pfc');if(!sel||!btn)return;
+  const px=sel.value==PROOFM;if(card)card.hidden=!px;
+  btn.disabled=px&&!PROOF.data;
+  const h=$('#pfh');if(h)h.style.display=PROOF.data?'none':'';
+}
+function payPick(sel){syncPlace(sel.form)}
+function proofPaint(){const z=$('#pfz');if(z){z.innerHTML=proofInner();z.classList.toggle('has',!!PROOF.data)}syncPlace()}
+function proofClear(){PROOF.data='';PROOF.name='';PROOF.size=0;const e=$('#pfe');if(e)e.textContent='';proofPaint()}
+function proofErr(m){const e=$('#pfe');if(e)e.textContent=m}
+/* shrink the image in the browser so the upload is small and fast */
+function proofShrink(file){return new Promise((ok,no)=>{
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('We could not read that image. Please upload a JPG, PNG or WebP screenshot.'))};
+  im.onload=()=>{URL.revokeObjectURL(u);
+    const go=(max,q)=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+      const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
+    let d=go(1400,.82);if(d.length>1.3e6)d=go(1000,.7);
+    d.length>1.5e6?no(new Error('That image is too large. Please upload a smaller screenshot.')):ok(d)};
+  im.src=u})}
+async function proofPick(file){
+  proofErr('');if(!file)return;
+  if(!/^image\//.test(file.type)){proofErr('Please choose an image (screenshot or photo of the receipt).');return}
+  if(file.size>20*1048576){proofErr('That file is too large. Please choose an image under 20 MB.');return}
+  const z=$('#pfz');if(z)z.classList.add('busy');
+  try{const d=await proofShrink(file);PROOF.data=d;PROOF.name=file.name;PROOF.size=Math.round(d.length*.75)}
+  catch(er){proofErr(er.message)}
+  if(z)z.classList.remove('busy');proofPaint()}
+async function place(e){e.preventDefault();const f=new FormData(e.target),btn=e.target.querySelector('#plb'),tx=btn.textContent,px=f.get('m')==PROOFM;if(px&&!PROOF.data){toast('Please upload your payment proof first');return}btn.disabled=true;btn.textContent=(f.get('m')=='Cash on delivery'||px)?'Placing order…':'Opening payment…';
+try{const r=await RV.call('/orders',{method:'POST',body:{items:S.cart.map(x=>({productId:P[x.i-1].sid,qty:x.q,size:x.sz})),promo:S.promoCode||'',payment:f.get('m'),paymentProof:px?PROOF.data:undefined,shipping:{name:f.get('n'),phone:f.get('ph'),address:f.get('a'),city:f.get('c'),pin:f.get('z')}}});
 if(r.gateway)await payOnline(r);else finishOrder(r.order)}
-catch(er){btn.disabled=false;btn.textContent=tx;if(er.status==401){S.me=null;RV.setToken('');go('login')}toast(er.message)}}
-function finishOrder(o){S.lastOrder=o;S.orders=[];S.ordersLoaded=false;S.cart=[];S.promo=0;S.promoCode='';save();badge();go('done')}
+catch(er){btn.disabled=false;btn.textContent=tx;syncPlace(e.target);if(er.status==401){S.me=null;RV.setToken('');go('login')}toast(er.message)}}
+function finishOrder(o){PROOF.data='';PROOF.name='';PROOF.size=0;S.lastOrder=o;S.orders=[];S.ordersLoaded=false;S.cart=[];S.promo=0;S.promoCode='';save();badge();go('done')}
 function loadRzp(){return window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const e=document.createElement('script');e.src='https://checkout.razorpay.com/v1/checkout.js';e.onload=ok;e.onerror=()=>no(new Error('Could not load the payment window. Check your connection.'));document.head.appendChild(e)})}
 const cancelPay=id=>RV.call('/payments/cancel',{method:'POST',body:{orderId:id}}).catch(()=>{});
 /* Razorpay Checkout: UPI / card / net banking. The server verifies the signature before the order is confirmed. */
@@ -797,7 +848,7 @@ chip=s=>`<span class="adc s-${ea(s)}">${STAT[s]||ea(s)}</span>`,
 thumb=x=>x.image?`<img src="${ea(imgU(x.image))}" alt="" loading="lazy">`:'<span class="adph"></span>',
 chat=m=>window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m||'Hi RAREVO, I need some help.'),'_blank','noopener'),
 chatOrd=id=>chat('Hi RAREVO, I need help with my order '+id+'.'),
-payTxt=o=>({paid:'Paid',cod:'Pay on delivery',pending:'Payment pending',failed:'Payment failed',refund_due:'Refund due',refunded:'Refunded'}[o.paymentStatus]||'');
+payTxt=o=>o.paymentStatus=='pending'&&o.payment==PROOFM?'Proof submitted, being verified':({paid:'Paid',cod:'Pay on delivery',pending:'Payment pending',failed:'Payment failed',refund_due:'Refund due',refunded:'Refunded'}[o.paymentStatus]||'');
 function acGo(v,id){S.acc=v;S.oid=id||null;S.pe=false;S.af=null;if(location.hash!='#account')location.hash='account';else{render();scrollTo(0,0)}}
 async function loadAddrs(){S.addrLoaded=true;try{S.addr=(await RV.call('/addresses')).addresses}catch(e){S.addr=[];if(e.status==401){S.me=null;RV.setToken('')}}if(location.hash=='#account'||location.hash=='#checkout')render()}
 function acView(v){return v=='orders'?acOrders():v=='order'?acOrder():v=='profile'?acProfile():v=='addresses'?acAddr():acOverview()}
