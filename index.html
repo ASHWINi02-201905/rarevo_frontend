@@ -437,7 +437,7 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
 .bd{position:absolute;left:0;right:0;bottom:14px;z-index:3;display:flex;justify-content:center;gap:8px}.bd button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#fff8;cursor:pointer}.bd button.on{background:#fff;width:24px;border-radius:5px}
 @media(max-width:600px){.bn{width:34px;height:34px;font-size:22px}}
 @media(prefers-reduced-motion:reduce){.bs{transition:none}.bs.on .bf{animation:none}}
-@media (max-aspect-ratio:1/1){#intro{background:linear-gradient(#f5ddd5 0%,#f5ddd5 38%,#6e1021 62%,#6e1021 100%)!important}#iv{position:absolute!important;left:0;top:50%;transform:translateY(-50%);width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:contain!important;-webkit-mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}}
+@media (max-aspect-ratio:1/1){#iv{object-position:50% 0!important}}
 .xacts{display:grid;gap:10px;margin:10px 0}.xacts .btn{width:100%;background:#000;color:#fff;border-color:#000}
 .rx{max-width:560px;padding-top:30px;padding-bottom:50px;text-align:center}.rx form{display:grid;gap:12px;margin-top:20px}.rx input,.rx select,.rx textarea{width:100%;box-sizing:border-box;padding:16px;border:1px solid #ccc;border-radius:8px;font:inherit;background:#fff;color:#222}
 </style>
@@ -451,7 +451,7 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
       style="position:absolute;right:22px;bottom:22px;padding:9px 18px;border:1px solid #fff9;border-radius:20px;background:#0005;color:#fff;font:600 12px/1 sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px)">Skip</button>
   </div>
   <script>/* Intro splash screen */
-(function(){var d=document.getElementById("intro"),v=document.getElementById("iv"),x=0;function end(){if(x)return;x=1;d.style.opacity=0;setTimeout(function(){d.remove()},950)}v.addEventListener("ended",end);v.addEventListener("error",end);document.getElementById("isk").onclick=end;var p=v.play();if(p&&p.catch)p.catch(end);setTimeout(end,30000)})()
+(function(){var d=document.getElementById("intro"),v=document.getElementById("iv"),x=0;if(window.matchMedia&&matchMedia("(max-aspect-ratio:1/1)").matches)v.src="assets/video/intro-mobile.mp4";function end(){if(x)return;x=1;d.style.opacity=0;setTimeout(function(){d.remove()},950)}v.addEventListener("ended",end);v.addEventListener("error",end);document.getElementById("isk").onclick=end;var p=v.play();if(p&&p.catch)p.catch(end);setTimeout(end,30000)})()
 </script>
   <div class="bar">Free shipping across India on orders above ₹1,999 · Use code RAREVO10 for 10% off</div>
   <header>
