@@ -490,7 +490,7 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
           <div><h4>Help</h4><ul>
             <li><a href="#account">My account</a></li>
             <li><a href="#wishlist">Wishlist</a></li>
-            <li><a href="/admin/">Admin</a></li>
+            <li><a href="https://rarevo-admin.pages.dev/" id="adminLink" target="_blank" rel="noopener">Admin</a></li>
             <li><a href="#cart">Cart</a></li>
             <li><a href="#story">Our story</a></li>
             <li><a href="#team">Meet the team</a></li>
@@ -512,6 +512,7 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
   </div>
   <div class="toast" id="t" role="status"></div>
   <script src="config.js"></script>
+  <script>(function(){var a=document.getElementById("adminLink");if(a&&window.RV_ADMIN_URL)a.href=window.RV_ADMIN_URL;})();</script>
   <script src="https://rarevo-admin.pages.dev/tracker.js" async></script>
   <script>
 /* RAREVO store <-> backend. Loads categories, payment methods and products from the API, then starts the store script below. */
