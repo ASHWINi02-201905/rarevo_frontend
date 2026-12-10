@@ -608,7 +608,7 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
       style="position:absolute;right:22px;bottom:22px;padding:9px 18px;border:1px solid #fff9;border-radius:20px;background:#0005;color:#fff;font:600 12px/1 sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px)">Skip</button>
   </div>
   <script>/* Intro splash screen */
-(function(){var d=document.getElementById("intro"),v=document.getElementById("iv"),x=0;if(window.matchMedia&&matchMedia("(max-aspect-ratio:1/1)").matches)v.src="assets/video/intro-mobile.mp4";function end(){if(x)return;x=1;d.style.opacity=0;setTimeout(function(){d.remove()},950)}v.addEventListener("ended",end);v.addEventListener("error",end);document.getElementById("isk").onclick=end;var p=v.play();if(p&&p.catch)p.catch(end);setTimeout(end,30000)})()
+(function(){var d=document.getElementById("intro"),v=document.getElementById("iv"),x=0;var seen=0;try{seen=sessionStorage.getItem("rv_intro_seen");sessionStorage.setItem("rv_intro_seen","1")}catch(e){}if(seen){v.removeAttribute("src");v.removeAttribute("autoplay");d.remove();return}if(window.matchMedia&&matchMedia("(max-aspect-ratio:1/1)").matches)v.src="assets/video/intro-mobile.mp4";function end(){if(x)return;x=1;d.style.opacity=0;setTimeout(function(){d.remove()},950)}v.addEventListener("ended",end);v.addEventListener("error",end);document.getElementById("isk").onclick=end;var p=v.play();if(p&&p.catch)p.catch(end);setTimeout(end,30000)})()
 </script>
   <div class="bar">Free shipping across India on orders above ₹1,999 · Use code RAREVO10 for 10% off</div>
   <header>
