@@ -1,5 +1,5 @@
 /* RAREVO backend API URL */
-window.RV_API = 'https://api.rarevo.rarevoindia.com';
+window.RV_API = 'https://api.rarevoindia.com';
 
 /* RAREVO Admin website URL */
 window.RV_ADMIN_URL = 'https://admin.rarevoindia.com/';
