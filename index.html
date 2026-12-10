@@ -543,7 +543,7 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
   <div class="toast" id="t" role="status"></div>
   <script src="config.js"></script>
   <script>(function(){var a=document.getElementById("adminLink");if(a&&window.RV_ADMIN_URL)a.href=window.RV_ADMIN_URL;})();</script>
-  <script src="https://rarevo-admin.pages.dev/tracker.js" async></script>
+  <script>(function(){var u=(window.RV_ADMIN_URL||"").replace(/\/?$/,"/");if(!u||u=="/")return;var s=document.createElement("script");s.src=u+"tracker.js";s.async=true;document.head.appendChild(s);})();</script>
   <script>
 /* RAREVO store <-> backend. Loads categories, payment methods and products from the API, then starts the store script below. */
 (function(){
@@ -919,7 +919,7 @@ const OOS=['Colour-Block Tote'];P.forEach(p=>{if(OOS.includes(p.n))p.oos=true});
 P.length=0;(window.RV_CATS||[]).forEach(c=>{if(CATS.indexOf(c)<0)CATS.push(c);if(!COL[c])COL[c]=['#d9a5a0','#fff'];if(!SH[c])SH[c]=SH.Dresses});if(CATS.indexOf('Tops')<0)CATS.push('Tops');if(!SH.Tops)SH.Tops=SH.Dresses;
 
 const FG=new Proxy({Handbags:'#6b1e3a',Dresses:'#2f4f4f'},{get:(o,k)=>o[k]||'#b5656a'});
-L.forEach((x,k)=>{P.push({id:k+1,sid:x.sid,stock:x.st,h:x.h,n:x.t,c:x.c,img:ci(x.i[0],900),imgs:x.i,asp:x.r,p:x.p,mrp:x.m||x.p,r:(4.3+((k*7)%6)/10).toFixed(1),new:!!x.n,bs:!!x.bs,tr:!!x.tr,oos:!x.a,d:x.d,bg:'#f3efe9',fg:FG[x.c],sz:x.c=='Handbags'?['One size']:['XS','S','M','L','XL'],cl:[FG[x.c],'#1d1418','#d9a5a0']})});
+L.forEach((x,k)=>{P.push({id:k+1,sid:x.sid,stock:x.st,h:x.h,n:x.t,c:x.c,img:ci(x.i[0],900),imgs:x.i,asp:x.r,p:x.p,mrp:x.m||x.p,r:(4.3+((k*7)%6)/10).toFixed(1),new:!!x.n,bs:!!x.bs,tr:!!x.tr,oos:!x.a,d:x.d,bg:'#f3efe9',fg:FG[x.c],sz:/dress|top|wear|shirt|skirt|kurt|pant|trouser|jean|co-?ord|jacket|blazer|cloth/i.test(x.c)?['XS','S','M','L','XL']:['One size'],cl:[FG[x.c],'#1d1418','#d9a5a0']})});
 const spread=(l,n)=>{const st=Math.max(1,Math.floor(l.length/n)),o=[];for(let i=0;i<l.length&&o.length<n;i+=st)o.push(l[i]);return o};
 const ok=p=>!p.oos&&p.imgs.length>1;
 const bags=P.filter(p=>p.c=='Handbags'&&ok(p)&&p.imgs.length>2);
