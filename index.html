@@ -627,6 +627,22 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
  .adform{gap:10px!important}
 }
 </style>
+<style id="tl-row">
+@media(min-width:700px){
+ .adtl{display:flex;align-items:flex-start;margin:14px 0 4px!important}
+ .adtl li{flex:1 1 0;min-width:0;flex-direction:column;align-items:center;text-align:center;gap:8px!important;padding:0 6px!important;font-size:14px}
+ .adtl li i{width:20px!important;height:20px!important;margin:0!important}
+ .adtl li:not(:last-child)::before{left:calc(50% + 14px)!important;right:calc(-50% + 14px);top:9px!important;bottom:auto!important;width:auto!important;height:2px!important}
+ .adtl li.d i{box-shadow:0 0 0 4px #2f7d4f22}
+ .adtl small{font-size:12px;line-height:1.4}
+ .adtl li i{border:2px solid #c9bca6!important;background:#fff!important}
+ .adtl li.d i{background:#2f7d4f!important;border-color:#2f7d4f!important}
+ .adtl li.x i{background:#b3261e!important;border-color:#b3261e!important}
+ .adtl li:not(:last-child)::before{background:#d9cdb9!important}
+ .adtl li.d:has(+li.d)::before{background:#2f7d4f!important}
+ .adtl li:not(.d){color:#8a7f78}
+}
+</style>
 </head>
 
 <body>
