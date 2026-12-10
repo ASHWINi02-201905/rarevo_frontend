@@ -718,7 +718,8 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
       return j;
     }};
   var img=function(p){return /^(https?:|data:)/.test(p)?p:API+p};
-  var start=function(){
+  var started=0,start=function(){
+    if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);return}if(started)return;started=1;
     var s=document.createElement('script');s.textContent=document.getElementById('rv-app').textContent;document.body.appendChild(s);
     var l=document.getElementById('rv-loading');if(l)l.remove();
   };
