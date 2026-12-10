@@ -599,6 +599,17 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
 #app:empty::before{content:"";width:34px;height:34px;border:3px solid #e6dccb;border-top-color:var(--ac);border-radius:50%;animation:rvspin .8s linear infinite}
 @keyframes rvspin{to{transform:rotate(360deg)}}
 </style>
+<style id="hs-fix">
+.hs{height:calc(100vh - var(--rvt,140px))!important;height:calc(100dvh - var(--rvt,140px))!important;min-height:520px!important;max-height:none!important}
+.hs .cp{width:min(86vw,760px);gap:6px}
+.hs .mk{width:100%!important;min-height:1.25em}
+.hs .mk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.hs .tt{font-size:clamp(18px,min(2.4vw,4vh),36px)!important;line-height:1.25!important}
+.hs .ar{top:calc(var(--cy) - 22px)!important;background:#f3e4bacc!important;backdrop-filter:blur(4px);transition:background .2s,color .2s}
+.hs .ar:hover{background:#1F3FB0!important;color:#fff}
+.hs .ar[aria-label=Previous]{left:3vw!important;right:auto!important}
+.hs .ar[aria-label=Next]{right:3vw!important;left:auto!important}
+</style>
 </head>
 
 <body>
