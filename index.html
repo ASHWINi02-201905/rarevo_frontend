@@ -440,6 +440,18 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
 @media (max-aspect-ratio:1/1){#iv{object-position:50% 0!important}}
 .xacts{display:grid;gap:10px;margin:10px 0}.xacts .btn{width:100%;background:#000;color:#fff;border-color:#000}
 .rx{max-width:560px;padding-top:30px;padding-bottom:50px;text-align:center}.rx form{display:grid;gap:12px;margin-top:20px}.rx input,.rx select,.rx textarea{width:100%;box-sizing:border-box;padding:16px;border:1px solid #ccc;border-radius:8px;font:inherit;background:#fff;color:#222}
+
+/* header action icons */
+.ic{gap:4px}
+.ic .ib{width:42px;height:42px;padding:0;display:inline-grid;place-items:center;color:var(--ink);text-decoration:none;line-height:1;transition:background .15s,color .15s}
+.ic .ib svg{width:22px;height:22px;display:block}
+.ic .ib:hover{background:var(--bl);color:var(--ac)}
+.ic .ib:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ic .ib b{top:3px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:10.5px;font-weight:600;font-style:normal;line-height:1;box-shadow:0 0 0 2px var(--sf)}
+.ic .ib b[hidden]{display:none}
+.ic .sbt{display:none}
+.ic #ua.in::after{content:"";position:absolute;right:9px;bottom:9px;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 2px var(--sf)}
+@media(max-width:900px){.ic .sbt{display:inline-grid}.ic{gap:2px}.ic .ib{width:40px;height:40px}.ic .ib svg{width:21px;height:21px}.ic .ib b{top:2px;right:1px;min-width:16px;height:16px;font-size:9.5px;box-shadow:0 0 0 2px #fbf7ef}.ic #ua.in::after{box-shadow:0 0 0 2px #fbf7ef}}
 </style>
   
 <style id="rv-hero-bg">
@@ -485,9 +497,9 @@ footer.rf{background:#1d1418;padding:44px 20px;color:#1d1418}
             aria-hidden="true">
             <circle cx="11" cy="11" r="7" />
             <path d="M20 20l-3.5-3.5" />
-          </svg></button><a class="ib" href="#wishlist" aria-label="Wishlist">♡<b id="wc">0</b></a><a class="ib"
-          href="#cart" aria-label="Cart" onclick="openCart(event)">🛍<b id="cc">0</b></a><a class="ib" href="#account"
-          id="ua" aria-label="Account">👤</a></div>
+          </svg></button><a class="ib" href="#wishlist" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1 7.8 7.7 7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><b id="wc" hidden>0</b></a><a class="ib"
+          href="#cart" aria-label="Cart" onclick="openCart(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l-1 12.2H6.5z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg><b id="cc" hidden>0</b></a><a class="ib" href="#account"
+          id="ua" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20.2c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg></a></div>
     </div>
     <div class="mb" id="mnav"></div>
   </header>
@@ -639,7 +651,7 @@ function pick(el,v){S.sz=v;[...el.parentNode.children].forEach(b=>b.classList.to
 function qd(d){const pp=P[S.pid-1],mx=pp&&pp.stock!=null?Math.max(1,pp.stock):99;S.q1=Math.max(1,Math.min(mx,(S.q1||1)+d));const e=$('#q1');if(e)e.textContent=S.q1}
 function inCart(i){return S.cart.filter(x=>x.i==i).reduce((a,x)=>a+x.q,0)}
 function add(i,sz,cl,q=1){const pp=P[i-1];if(pp&&pp.oos){toast('Sorry, this item is out of stock');return}if(pp&&pp.stock!=null){const left=pp.stock-inCart(i);if(left<=0){toast('You already have all '+pp.stock+' in your cart');return}if(q>left){q=left;toast('Only '+pp.stock+' available')}}const k=i+'|'+sz+'|'+(cl||'');const e=S.cart.find(x=>x.k==k);e?e.q+=q:S.cart.push({k,i,sz,cl,q});save();badge();openCart()}
-function badge(){if(typeof cdOpen!='undefined'&&cdOpen)drawCart();$('#cc').textContent=S.cart.reduce((a,b)=>a+b.q,0);$('#wc').textContent=S.wish.length;$('#ua').title=S.me?S.me.name:'Sign in'}
+function badge(){if(typeof cdOpen!='undefined'&&cdOpen)drawCart();const cn=S.cart.reduce((a,b)=>a+b.q,0),wn=S.wish.length;$('#cc').textContent=cn>99?'99+':cn;$('#cc').hidden=!cn;$('#wc').textContent=wn>99?'99+':wn;$('#wc').hidden=!wn;$('#ua').title=S.me?S.me.name:'Sign in';$('#ua').classList.toggle('in',!!S.me)}
 const tot=()=>S.cart.reduce((a,x)=>a+P[x.i-1].p*x.q,0);
 
 let dsp=0,dcp=0,drun=0,dkey='';
